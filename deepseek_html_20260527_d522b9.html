@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Care - Veterinary Clinic | Book Appointment</title>
+    <style>
+        :root {
+            --primary: #1a7f6d;
+            --primary-dark: #145c4f;
+            --primary-light: #e8f5f2;
+            --accent: #f59e4b;
+            --accent-dark: #e08c2e;
+            --accent-light: #fff7ef;
+            --bg: #fafaf8;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --text-lighter: #95a5a6;
+            --border: #e8e8e4;
+            --border-light: #f0f0ec;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.16), 0 8px 20px rgba(0, 0, 0, 0.08);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-fast: 0.15s ease-out;
+            --transition-smooth: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(26, 127, 109, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(245, 158, 75, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(180, 200, 195, 0.03) 0%, transparent 70%);
+            background-attachment: fixed;
+        }
+
+        /* ========== DECORATIVE BACKGROUND ELEMENTS ========== */
+        .bg-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+        .bg-decoration.d1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(26, 127, 109, 0.06);
+            top: 8%;
+            left: 5%;
+            animation: floatSlow 20s ease-in-out infinite;
+        }
+        .bg-decoration.d2 {
+            width: 280px;
+            height: 280px;
+            background: rgba(245, 158, 75, 0.07);
+            bottom: 15%;
+            right: 8%;
+            animation: floatSlow 24s ease-in-out infinite reverse;
+        }
+        .bg-decoration.d3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(26, 127, 109, 0.04);
+            top: 50%;
+            left: 55%;
+            animation: floatSlow 18s ease-in-out infinite 5s;
+        }
+
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -25px) scale(1.08);
+            }
+            50% {
+                transform: translate(-15px, -40px) scale(0.95);
+            }
+            75% {
+                transform: translate(-28px, 15px) scale(1.04);
+            }
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 2rem;
+            transition: all var(--transition-fast);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(26, 127, 109, 0.3);
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all var(--transition-fast);
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .nav-cta {
+            background: var(--primary) !important;
+            color: #fff !important;
+            padding: 0.55rem 1.3rem !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 14px rgba(26, 127, 109, 0.3);
+            transition: all var(--transition-bounce) !important;
+        }
+        .nav-cta:hover {
+            background: var(--primary-dark) !important;
+            color: #fff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 127, 109, 0.4) !important;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 101;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all var(--transition-fast);
+        }
+
+        /* ========== MAIN LAYOUT ========== */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 4rem;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            text-align: center;
+            padding: 2.5rem 1rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 1.1rem;
+            border-radius: 25px;
+            letter-spacing: 0.4px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(245, 158, 75, 0.2);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: rgba(26, 127, 109, 0.15);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.5;
+        }
+        .hero-cta {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: all var(--transition-bounce);
+            box-shadow: 0 6px 20px rgba(245, 158, 75, 0.35);
+            cursor: pointer;
+            border: none;
+        }
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(245, 158, 75, 0.45);
+            background: #f4932e;
+        }
+
+        /* ========== 3D CARD SYSTEM ========== */
+        .card-3d-wrapper {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            margin-bottom: 1.8rem;
+        }
+        .card-3d {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transform-style: preserve-3d;
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+            cursor: default;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            will-change: transform;
+        }
+        .card-3d .card-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: var(--radius-lg);
+            background: radial-gradient(circle at 50% 50%,
+                    rgba(255, 255, 255, 0.55) 0%,
+                    rgba(255, 255, 255, 0.15) 35%,
+                    transparent 65%);
+            mix-blend-mode: overlay;
+        }
+        .card-3d .card-content {
+            position: relative;
+            z-index: 3;
+        }
+        .card-3d-wrapper:hover .card-3d {
+            box-shadow: var(--shadow-xl);
+        }
+        .card-3d-wrapper:hover .card-3d .card-glare {
+            opacity: 1;
+        }
+
+        /* ========== DOCTOR PROFILE CARD ========== */
+        .doctor-card {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .doctor-avatar-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+        .doctor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0f0ec, #c5e3da);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            box-shadow: 0 8px 30px rgba(26, 127, 109, 0.2);
+            position: relative;
+            z-index: 1;
+            border: 5px solid #fff;
+        }
+        .doctor-avatar-badge {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 2;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(245, 158, 75, 0.4);
+        }
+        .doctor-info {
+            flex: 1;
+            min-width: 220px;
+        }
+        .doctor-info .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+        .doctor-info h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.3px;
+        }
+        .doctor-info .subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+        .doctor-info .bio {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .doctor-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .doctor-stat {
+            text-align: center;
+        }
+        .doctor-stat .stat-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .doctor-stat .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-lighter);
+            font-weight: 500;
+        }
+        .doctor-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #f0a500;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .doctor-rating .stars {
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+        }
+
+        /* ========== SECTION HEADERS ========== */
+        .section-header {
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+        }
+        .section-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ========== SERVICES CARDS (3-column) ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-card .card-3d {
+            padding: 1.8rem;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .service-icon.si-green {
+            background: #e8f5f2;
+        }
+        .service-icon.si-amber {
+            background: #fff7ef;
+        }
+        .service-icon.si-blue {
+            background: #eef5fa;
+        }
+        .service-card h4 {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* ========== TIMINGS SECTION ========== */
+        .timings-card .card-3d {
+            padding: 1.8rem;
+        }
+        .timings-card h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+        .timings-card .timings-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        .day-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .day-chip {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .day-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .day-chip.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 14px rgba(26, 127, 109, 0.3);
+        }
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 0.7rem;
+        }
+        .time-slot {
+            padding: 0.7rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+        .time-slot:hover {
+            border-color: var(--primary);
+            background: #f9fdfc;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .time-slot.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(26, 127, 109, 0.3);
+            transform: translateY(-2px);
+        }
+        .time-slot.selected::after {
+            content: '✓';
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        .time-slot:active {
+            transform: scale(0.95);
+        }
+        .time-slot-label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-lighter);
+            margin-bottom: 0.5rem;
+            grid-column: 1 / -1;
+            margin-top: 0.5rem;
+        }
+
+        /* ========== BOOKING FORM CARD ========== */
+        .form-card .card-3d {
+            padding: 2rem;
+        }
+        .form-card h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+        .form-card .form-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+            letter-spacing: 0.2px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: var(--font);
+            transition: all var(--transition-fast);
+            background: #fafaf9;
+            color: var(--text);
+            outline: none;
+            width: 100%;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(26, 127, 109, 0.08);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .selected-time-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(26, 127, 109, 0.15);
+        }
+        .selected-time-display .clear-time {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1;
+            opacity: 0.6;
+            transition: opacity var(--transition-fast);
+        }
+        .selected-time-display .clear-time:hover {
+            opacity: 1;
+        }
+        .btn-submit {
+            grid-column: 1 / -1;
+            padding: 0.9rem 2rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 20px rgba(26, 127, 109, 0.3);
+            margin-top: 0.5rem;
+        }
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(26, 127, 109, 0.4);
+        }
+        .btn-submit:active {
+            transform: scale(0.96);
+        }
+        .btn-submit:disabled {
+            background: #b0b8b5;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* ========== CONFIRMATION OVERLAY ========== */
+        .confirmation-inline {
+            display: none;
+            text-align: center;
+            padding: 2rem 1rem;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .confirmation-inline.show {
+            display: block;
+        }
+        .confirmation-inline .check-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #e8f5f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.2rem;
+            color: var(--primary);
+            animation: checkPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+        }
+        .confirmation-inline h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        .confirmation-inline p {
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .confirmation-details {
+            display: inline-block;
+            background: #f9faf9;
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            text-align: left;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-light);
+        }
+        .confirmation-details span {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .btn-reset {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.6rem 1.5rem;
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 0.9rem;
+        }
+        .btn-reset:hover {
+            background: var(--primary-light);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes checkPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ========== FORM ERROR STATES ========== */
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: #e74c3c;
+            background: #fffafa;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.06);
+        }
+        .error-msg {
+            font-size: 0.78rem;
+            color: #e74c3c;
+            font-weight: 500;
+            display: none;
+        }
+        .error-msg.show {
+            display: block;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-lighter);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-light);
+            background: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .footer strong {
+            color: var(--text);
+        }
+
+        /* ========== TOAST NOTIFICATION ========== */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transform: translateX(120%);
+            transition: transform var(--transition-bounce);
+            border-left: 4px solid var(--primary);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        .toast.error-toast {
+            border-left-color: #e74c3c;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+            .header-inner {
+                height: 58px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 5rem 2rem 2rem;
+                gap: 0.3rem;
+                box-shadow: var(--shadow-xl);
+                transition: right var(--transition-smooth);
+                z-index: 100;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                display: block;
+                padding: 0.7rem 1rem;
+                font-size: 1rem;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .main-content {
+                padding: 1rem 1rem 3rem;
+            }
+            .doctor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .doctor-stats {
+                justify-content: center;
+            }
+            .doctor-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3.5rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 0.5rem;
+            }
+            .time-slot {
+                font-size: 0.82rem;
+                padding: 0.6rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .card-3d {
+                padding: 1.3rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            /* Reduce 3D intensity on mobile */
+            .card-3d-wrapper {
+                perspective: 600px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .doctor-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.8rem;
+            }
+            .day-selector {
+                gap: 0.3rem;
+            }
+            .day-chip {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.8rem;
+            }
+            .time-slots {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background decorations -->
+    <div class="bg-decoration d1"></div>
+    <div class="bg-decoration d2"></div>
+    <div class="bg-decoration d3"></div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🐾</div>
+                Paws & Care
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#doctor">Our Vet</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#timings">Timings</a></li>
+                    <li><a href="#book" class="nav-cta">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">🩺 Trusted Veterinary Care</div>
+            <h1>Expert Care for Your <span>Furry Family</span></h1>
+            <p>Book an appointment with Dr. Sarah Mitchell — dedicated to keeping your pets happy, healthy, and thriving.</p>
+            <a href="#book" class="hero-cta">Book Appointment →</a>
+        </section>
+
+        <!-- Doctor Profile -->
+        <section id="doctor">
+            <div class="card-3d-wrapper">
+                <div class="card-3d">
+                    <div class="card-glare"></div>
+                    <div class="card-content">
+                        <div class="doctor-card">
+                            <div class="doctor-avatar-wrapper">
+                                <div class="doctor-avatar">🩺</div>
+                                <div class="doctor-avatar-badge">🐕</div>
+                            </div>
+                            <div class="doctor-info">
+                                <span class="badge">Lead Veterinarian</span>
+                                <h2>Dr. Sarah Mitchell</h2>
+                                <p class="subtitle">DVM, PhD • Small Animal Specialist</p>
+                                <p class="bio">
+                                    With over 12 years of experience in companion animal medicine,
+                                    Dr. Mitchell provides compassionate, evidence-based care. She
+                                    specializes in preventative medicine, dermatology, and senior pet wellness.
+                                </p>
+                                <div class="doctor-stats">
+                                    <div class="doctor-stat">
+                                        <div class="stat-number">12+</div>
+                                        <div class="stat-label">Years Experience</div>
+                                    </div>
+                                    <div class="doctor-stat">
+                                        <div class="stat-number">8,000+</div>
+                                        <div class="stat-label">Happy Pets</div>
+                                    </div>
+                                    <div class="doctor-stat">
+                                        <div class="doctor-rating">
+                                            <span class="stars">★★★★★</span> 4.9
+                                        </div>
+                                        <div class="stat-label">350+ Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="section-header">
+                <h3>Our Services</h3>
+                <p>Comprehensive care tailored to your pet's needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card card-3d-wrapper">
+                    <div class="card-3d">
+                        <div class="card-glare"></div>
+                        <div class="card-content">
+                            <div class="service-icon si-green">🩻</div>
+                            <h4>General Checkup</h4>
+                            <p>Thorough wellness exams, diagnostics, and preventative care plans.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card card-3d-wrapper">
+                    <div class="card-3d">
+                        <div class="card-glare"></div>
+                        <div class="card-content">
+                            <div class="service-icon si-amber">💉</div>
+                            <h4>Vaccinations</h4>
+                            <p>Up-to-date vaccine protocols for dogs, cats, and exotic pets.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card card-3d-wrapper">
+                    <div class="card-3d">
+                        <div class="card-glare"></div>
+                        <div class="card-content">
+                            <div class="service-icon si-blue">🏥</div>
+                            <h4>Surgery & Dental</h4>
+                            <p>Safe surgical procedures and comprehensive dental care.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Timings -->
+        <section id="timings">
+            <div class="section-header">
+                <h3>Available Appointments</h3>
+                <p>Select a day and choose your preferred time slot</p>
+            </div>
+            <div class="timings-card card-3d-wrapper">
+                <div class="card-3d">
+                    <div class="card-glare"></div>
+                    <div class="card-content">
+                        <h3>📅 Pick a Time Slot</h3>
+                        <p class="timings-subtitle">All times are in Eastern Time (ET)</p>
+                        <div class="day-selector" id="daySelector">
+                            <button class="day-chip active" data-day="Monday">Mon</button>
+                            <button class="day-chip" data-day="Tuesday">Tue</button>
+                            <button class="day-chip" data-day="Wednesday">Wed</button>
+                            <button class="day-chip" data-day="Thursday">Thu</button>
+                            <button class="day-chip" data-day="Friday">Fri</button>
+                            <button class="day-chip" data-day="Saturday">Sat</button>
+                        </div>
+                        <div class="time-slots" id="timeSlots">
+                            <span class="time-slot-label">🌅 Morning</span>
+                            <button class="time-slot" data-time="9:00 AM">9:00 AM</button>
+                            <button class="time-slot" data-time="9:30 AM">9:30 AM</button>
+                            <button class="time-slot" data-time="10:00 AM">10:00 AM</button>
+                            <button class="time-slot" data-time="10:30 AM">10:30 AM</button>
+                            <button class="time-slot" data-time="11:00 AM">11:00 AM</button>
+                            <button class="time-slot" data-time="11:30 AM">11:30 AM</button>
+                            <span class="time-slot-label">🌤️ Afternoon</span>
+                            <button class="time-slot" data-time="2:00 PM">2:00 PM</button>
+                            <button class="time-slot" data-time="2:30 PM">2:30 PM</button>
+                            <button class="time-slot" data-time="3:00 PM">3:00 PM</button>
+                            <button class="time-slot" data-time="3:30 PM">3:30 PM</button>
+                            <button class="time-slot" data-time="4:00 PM">4:00 PM</button>
+                            <button class="time-slot" data-time="4:30 PM">4:30 PM</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section id="book">
+            <div class="section-header">
+                <h3>Book Your Appointment</h3>
+                <p>Fill in the details below to schedule your visit</p>
+            </div>
+            <div class="form-card card-3d-wrapper" id="formCardWrapper">
+                <div class="card-3d" id="formCard3D">
+                    <div class="card-glare"></div>
+                    <div class="card-content">
+                        <div id="formContainer">
+                            <h3>📋 Appointment Form</h3>
+                            <p class="form-subtitle">We'll confirm your booking within minutes</p>
+                            <div class="selected-time-display" id="selectedTimeDisplay" style="display:none;">
+                                ⏰ Selected: <strong id="selectedTimeText"></strong>
+                                <span class="clear-time" id="clearTime" title="Clear selection">×</span>
+                            </div>
+                            <form id="bookingForm" novalidate>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="ownerName">Your Full Name *</label>
+                                        <input type="text" id="ownerName" placeholder="John Doe" required>
+                                        <span class="error-msg" id="ownerNameError">Please enter your full name.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ownerEmail">Email Address *</label>
+                                        <input type="email" id="ownerEmail" placeholder="john@example.com" required>
+                                        <span class="error-msg" id="ownerEmailError">Please enter a valid email address.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ownerPhone">Phone Number *</label>
+                                        <input type="tel" id="ownerPhone" placeholder="(555) 123-4567" required>
+                                        <span class="error-msg" id="ownerPhoneError">Please enter your phone number.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="petName">Pet's Name *</label>
+                                        <input type="text" id="petName" placeholder="Buddy" required>
+                                        <span class="error-msg" id="petNameError">Please enter your pet's name.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="petType">Pet Type *</label>
+                                        <select id="petType" required>
+                                            <option value="">Select type...</option>
+                                            <option value="Dog">🐕 Dog</option>
+                                            <option value="Cat">🐈 Cat</option>
+                                            <option value="Bird">🐦 Bird</option>
+                                            <option value="Rabbit">🐰 Rabbit</option>
+                                            <option value="Reptile">🦎 Reptile</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <span class="error-msg" id="petTypeError">Please select a pet type.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="apptDate">Preferred Date *</label>
+                                        <input type="date" id="apptDate" required min="">
+                                        <span class="error-msg" id="apptDateError">Please select a valid date.</span>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label for="notes">Additional Notes</label>
+                                        <textarea id="notes" placeholder="Any specific concerns, allergies, or special requests..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn-submit" id="submitBtn">Confirm Booking 🐾</button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Confirmation (hidden by default) -->
+                        <div class="confirmation-inline" id="confirmationInline">
+                            <div class="check-circle">✅</div>
+                            <h3>Appointment Booked!</h3>
+                            <p>Your appointment has been scheduled successfully.</p>
+                            <div class="confirmation-details" id="confirmationDetails"></div>
+                            <br>
+                            <button class="btn-reset" id="btnNewBooking">+ Book Another Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 <strong>Paws & Care Veterinary Clinic</strong> • 123 Park Avenue, New York, NY • (555) 987-6543</p>
+        <p style="margin-top:0.3rem;">Made with ❤️ for pets and their humans</p>
+    </footer>
+
+    <script>
+        (function() {
+            // ============ DOM REFERENCES ============
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const daySelector = document.getElementById('daySelector');
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            const selectedTimeDisplay = document.getElementById('selectedTimeDisplay');
+            const selectedTimeText = document.getElementById('selectedTimeText');
+            const clearTimeBtn = document.getElementById('clearTime');
+            const bookingForm = document.getElementById('bookingForm');
+            const formContainer = document.getElementById('formContainer');
+            const confirmationInline = document.getElementById('confirmationInline');
+            const confirmationDetails = document.getElementById('confirmationDetails');
+            const btnNewBooking = document.getElementById('btnNewBooking');
+            const submitBtn = document.getElementById('submitBtn');
+            const toast = document.getElementById('toast');
+            const apptDateInput = document.getElementById('apptDate');
+            const formCard3D = document.getElementById('formCard3D');
+            const formCardWrapper = document.getElementById('formCardWrapper');
+
+            // ============ STATE ============
+            let selectedDay = 'Monday';
+            let selectedTime = null;
+            let toastTimer = null;
+
+            // ============ MOBILE MENU ============
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+            // Close menu on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                });
+            });
+            // Close menu on outside click
+            document.addEventListener('click', (e) => {
+                if (!navLinks.contains(e.target) && !menuToggle.contains(e.target) && navLinks
+                    .classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                }
+            });
+
+            // ============ SET MIN DATE ============
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            apptDateInput.setAttribute('min', `${yyyy}-${mm}-${dd}`);
+            // Set default date to tomorrow
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tY = tomorrow.getFullYear();
+            const tM = String(tomorrow.getMonth() + 1).padStart(2, '0');
+            const tD = String(tomorrow.getDate()).padStart(2, '0');
+            apptDateInput.value = `${tY}-${tM}-${tD}`;
+
+            // ============ DAY SELECTOR ============
+            daySelector.addEventListener('click', (e) => {
+                const chip = e.target.closest('.day-chip');
+                if (!chip) return;
+                daySelector.querySelectorAll('.day-chip').forEach(c => c.classList.remove(
+                'active'));
+                chip.classList.add('active');
+                selectedDay = chip.dataset.day;
+                // Clear time selection when day changes
+                clearTimeSelection();
+            });
+
+            // ============ TIME SLOT SELECTION ============
+            timeSlotsContainer.addEventListener('click', (e) => {
+                const slot = e.target.closest('.time-slot');
+                if (!slot) return;
+                // Deselect all
+                timeSlotsContainer.querySelectorAll('.time-slot').forEach(s => s.classList.remove(
+                    'selected'));
+                // Select clicked
+                slot.classList.add('selected');
+                selectedTime = slot.dataset.time;
+                // Update display
+                updateSelectedTimeDisplay();
+            });
+
+            clearTimeBtn.addEventListener('click', () => {
+                clearTimeSelection();
+            });
+
+            function clearTimeSelection() {
+                selectedTime = null;
+                timeSlotsContainer.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                updateSelectedTimeDisplay();
+            }
+
+            function updateSelectedTimeDisplay() {
+                if (selectedTime) {
+                    selectedTimeDisplay.style.display = 'inline-flex';
+                    selectedTimeText.textContent = `${selectedDay}, ${selectedTime}`;
+                } else {
+                    selectedTimeDisplay.style.display = 'none';
+                    selectedTimeText.textContent = '';
+                }
+            }
+
+            // ============ FORM VALIDATION & SUBMISSION ============
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Clear previous errors
+                document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+                document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
+                // Validate fields
+                const ownerName = document.getElementById('ownerName');
+                const ownerEmail = document.getElementById('ownerEmail');
+                const ownerPhone = document.getElementById('ownerPhone');
+                const petName = document.getElementById('petName');
+                const petType = document.getElementById('petType');
+                const apptDate = document.getElementById('apptDate');
+
+                if (!ownerName.value.trim()) {
+                    showFieldError(ownerName, 'ownerNameError');
+                    isValid = false;
+                }
+                if (!ownerEmail.value.trim() || !isValidEmail(ownerEmail.value)) {
+                    showFieldError(ownerEmail, 'ownerEmailError');
+                    isValid = false;
+                }
+                if (!ownerPhone.value.trim() || ownerPhone.value.trim().length < 7) {
+                    showFieldError(ownerPhone, 'ownerPhoneError');
+                    isValid = false;
+                }
+                if (!petName.value.trim()) {
+                    showFieldError(petName, 'petNameError');
+                    isValid = false;
+                }
+                if (!petType.value) {
+                    showFieldError(petType, 'petTypeError');
+                    isValid = false;
+                }
+                if (!apptDate.value) {
+                    showFieldError(apptDate, 'apptDateError');
+                    isValid = false;
+                }
+                if (!selectedTime) {
+                    showToast('⚠️ Please select a time slot before booking.', 'error-toast');
+                    // Scroll to timings
+                    document.getElementById('timings').scrollIntoView({ behavior: 'smooth',
+                        block: 'center' });
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                // Simulate submission
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Booking...';
+
+                setTimeout(() => {
+                    // Show confirmation
+                    showConfirmation({
+                        ownerName: ownerName.value.trim(),
+                        ownerEmail: ownerEmail.value.trim(),
+                        ownerPhone: ownerPhone.value.trim(),
+                        petName: petName.value.trim(),
+                        petType: petType.value,
+                        apptDate: apptDate.value,
+                        time: selectedTime,
+                        day: selectedDay,
+                        notes: document.getElementById('notes').value.trim() || 'None',
+                    });
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Confirm Booking 🐾';
+                    showToast('✅ Appointment booked successfully!');
+                }, 800);
+            });
+
+            function showFieldError(inputElement, errorId) {
+                inputElement.classList.add('error');
+                document.getElementById(errorId).classList.add('show');
+                // Remove error on input
+                inputElement.addEventListener('input', function clearError() {
+                    inputElement.classList.remove('error');
+                    document.getElementById(errorId).classList.remove('show');
+                    inputElement.removeEventListener('input', clearError);
+                }, { once: true });
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function showConfirmation(data) {
+                // Hide form, show confirmation
+                formContainer.style.display = 'none';
+                confirmationInline.classList.add('show');
+                confirmationDetails.innerHTML = `
+                    <p><span>🐾 Pet:</span> ${escapeHTML(data.petName)} (${escapeHTML(data.petType)})</p>
+                    <p><span>👤 Owner:</span> ${escapeHTML(data.ownerName)}</p>
+                    <p><span>📧 Email:</span> ${escapeHTML(data.ownerEmail)}</p>
+                    <p><span>📞 Phone:</span> ${escapeHTML(data.ownerPhone)}</p>
+                    <p><span>📅 Date:</span> ${escapeHTML(data.apptDate)} (${escapeHTML(data.day)})</p>
+                    <p><span>⏰ Time:</span> ${escapeHTML(data.time)}</p>
+                    <p><span>📝 Notes:</span> ${escapeHTML(data.notes)}</p>
+                `;
+                // Add a subtle card pop
+                formCard3D.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease';
+                formCard3D.style.transform = 'scale(1.03)';
+                setTimeout(() => {
+                    formCard3D.style.transform = 'scale(1)';
+                }, 500);
+                // Scroll to the card
+                formCardWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            btnNewBooking.addEventListener('click', () => {
+                resetForm();
+            });
+
+            function resetForm() {
+                bookingForm.reset();
+                clearTimeSelection();
+                document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+                document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+                formContainer.style.display = 'block';
+                confirmationInline.classList.remove('show');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirm Booking 🐾';
+                // Reset date to tomorrow
+                const t = new Date();
+                t.setDate(t.getDate() + 1);
+                const tY2 = t.getFullYear();
+                const tM2 = String(t.getMonth() + 1).padStart(2, '0');
+                const tD2 = String(t.getDate()).padStart(2, '0');
+                apptDateInput.value = `${tY2}-${tM2}-${tD2}`;
+                selectedDay = 'Monday';
+                daySelector.querySelectorAll('.day-chip').forEach((c, i) => {
+                    c.classList.toggle('active', i === 0);
+                });
+                // Scroll to form
+                formCardWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // ============ TOAST ============
+            function showToast(message, className = '') {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = message;
+                toast.className = 'toast ' + className + ' show';
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // ============ 3D CARD TILT EFFECT ============
+            function init3DCards() {
+                const wrappers = document.querySelectorAll('.card-3d-wrapper');
+                const isMobile = window.matchMedia('(max-width: 768px)').matches;
+                const maxRotation = isMobile ? 4 : 12; // degrees
+                const maxRotationForm = isMobile ? 2 : 6; // subtler for form card
+
+                wrappers.forEach(wrapper => {
+                    const card = wrapper.querySelector('.card-3d');
+                    const glare = wrapper.querySelector('.card-glare');
+                    if (!card) return;
+
+                    // Determine if this is the form card (more subtle effect)
+                    const isFormCard = wrapper.closest('#formCardWrapper') !== null;
+                    const rotationLimit = isFormCard ? maxRotationForm : maxRotation;
+
+                    wrapper.addEventListener('mousemove', (e) => {
+                        const rect = wrapper.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        const rotateY = ((x - centerX) / centerX) * rotationLimit;
+                        const rotateX = -((y - centerY) / centerY) * rotationLimit;
+
+                        // Fast transition during mouse movement
+                        card.style.transition =
+                            'transform 0.1s ease-out, box-shadow 0.1s ease-out';
+                        card.style.transform =
+                            `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
+
+                        // Update shadow based on tilt
+                        const shadowX = -rotateY * 0.8;
+                        const shadowY = rotateX * 0.8;
+                        const shadowBlur = 30 + Math.abs(rotateX) + Math.abs(rotateY);
+                        card.style.boxShadow =
+                            `${shadowX}px ${shadowY}px ${shadowBlur}px rgba(0,0,0,0.13), ${shadowX*0.5}px ${shadowY*0.5}px ${shadowBlur*0.6}px rgba(0,0,0,0.07)`;
+
+                        // Update glare position
+                        if (glare) {
+                            const glareX = (x / rect.width) * 100;
+                            const glareY = (y / rect.height) * 100;
+                            glare.style.background =
+                                `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.12) 35%, transparent 65%)`;
+                        }
+                    });
+
+                    wrapper.addEventListener('mouseleave', () => {
+                        // Smooth return transition
+                        card.style.transition =
+                            'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                        card.style.transform =
+                            'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                        card.style.boxShadow = '';
+                        if (glare) {
+                            glare.style.background =
+                                'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.12) 35%, transparent 65%)';
+                        }
+                    });
+
+                    // Set initial smooth transition
+                    card.style.transition =
+                        'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                });
+            }
+
+            // Initialize 3D cards
+            init3DCards();
+
+            // Re-initialize on resize (to adjust max rotation for mobile/desktop)
+            let resizeDebounce;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(() => {
+                    // Reset all cards before re-initializing
+                    document.querySelectorAll('.card-3d').forEach(card => {
+                        card.style.transform =
+                            'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                        card.style.boxShadow = '';
+                        card.style.transition =
+                            'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                    });
+                    init3DCards();
+                }, 300);
+            });
+
+            // ============ KEYBOARD SUPPORT FOR TIME SLOTS ============
+            timeSlotsContainer.addEventListener('keydown', (e) => {
+                const slot = e.target.closest('.time-slot');
+                if (!slot) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    slot.click();
+                }
+            });
+
+            // Make time slots focusable
+            timeSlotsContainer.querySelectorAll('.time-slot').forEach(slot => {
+                slot.setAttribute('tabindex', '0');
+                slot.setAttribute('role', 'button');
+                slot.setAttribute('aria-pressed', 'false');
+                slot.addEventListener('click', function() {
+                    timeSlotsContainer.querySelectorAll('.time-slot').forEach(s => s.setAttribute(
+                        'aria-pressed', 'false'));
+                    this.setAttribute('aria-pressed', 'true');
+                });
+            });
+
+            console.log('🐾 Paws & Care - Veterinary Appointment Booking');
+            console.log('✅ All systems ready! 3D cards initialized.');
+            console.log('📋 Select a time slot and fill the form to book an appointment.');
+        })();
+    </script>
+</body>
+</html>
